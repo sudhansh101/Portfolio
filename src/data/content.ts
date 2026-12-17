@@ -6,98 +6,75 @@ export const BRAND = {
   whatsapp: '917249130838',
   location: 'India',
   socials: {
-    instagram: 'https://instagram.com',
-    linkedin: 'https://linkedin.com',
     github: 'https://github.com/sudhansh101',
   },
-};
+}
 
-export const NAV_LINKS = [
-  { label: 'Home', path: '/' },
-  { label: 'Services', path: '/services' },
-  { label: 'Work', path: '/work' },
-  { label: 'Contact', path: '/contact' },
-];
-
-export const SERVICES_DATA = [
+export const nav = ['Home', 'Work', 'Services', 'Studio', 'Contact']
+export const services = [
   {
-    id: 'web',
-    index: '01',
-    title: 'Industry Web Platforms',
-    shortDesc: 'Custom architectures for hotels, hospitals, cafés and industrial scale.',
-    fullDesc:
-      'We do not use bloated templates. Whether you run a busy café, a hospital network, or a factory floor, we engineer bespoke web platforms built for speed and conversion.',
-    features: ['Hospital Portals', 'Restaurant Booking', 'B2B Dashboards', 'React / Next.js', 'Sub-second Loads'],
+    title: 'Web development',
+    text: 'We design and develop sites around what your visitors need to do, from booking a table to requesting a solar quote.',
+    tags: ['Web design', 'React & Next.js', 'Booking systems', 'Business portals'],
   },
   {
-    id: 'apps',
-    index: '02',
-    title: 'iOS & Android Apps',
-    shortDesc: 'Native applications deployed to the App Store & Play Store.',
-    fullDesc:
-      'We engineer native and cross-platform mobile applications that hold up under real traffic — seamless UI, deep hardware integration, crash-free scaling.',
-    features: ['App Store', 'Play Store', 'React Native', 'Swift / Kotlin', 'Push Notifications'],
+    title: 'Mobile apps',
+    text: 'We take iOS and Android apps from the first screen to store submission. We build in payments, notifications and connections to your existing software.',
+    tags: ['React Native', 'Swift & Kotlin', 'App Store', 'Google Play'],
   },
   {
-    id: 'growth',
-    index: '03',
-    title: 'SEO, Security & Scaling',
-    shortDesc: 'SSL certs, algorithmic SEO, and post-launch domination.',
-    fullDesc:
-      'Deployment is day one. We lock down infrastructure with SSL and DDoS protection, then architect technical SEO so search engines index the site correctly from the start.',
-    features: ['Technical SEO', 'SSL Certificates', 'DDoS Protection', 'Analytics', 'Conversion Tracking'],
+    title: 'AI & automation',
+    text: 'We build assistants that answer questions about your business, route enquiries to your team and follow up on bookings.',
+    tags: ['Voice assistants', 'Computer vision', 'WhatsApp', 'Workflow automation'],
   },
   {
-    id: 'automation',
-    index: '04',
-    title: 'AI Chatbots & Automation',
-    shortDesc: 'Always-on assistants and workflow automation for lean teams.',
-    fullDesc:
-      'We build AI chatbots trained on your business, and automate the repetitive parts of running one — lead follow-ups, bookings, and internal ops.',
-    features: ['AI Chat Assistants', 'WhatsApp Automation', 'Lead Routing', 'Internal Tools'],
+    title: 'SEO & infrastructure',
+    text: 'We set up hosting, security and analytics, check how search engines read your pages and tune slow parts of your site.',
+    tags: ['Technical SEO', 'Deployment', 'Analytics', 'Performance'],
   },
-];
-
-export const PROJECTS_DATA = [
+]
+export const projects = [
   {
-    id: 'jarvis-2',
+    id: 'jarvis',
     title: 'Jarvis 2.0',
-    category: 'AI Voice & Gesture Assistant',
-    tech: ['Python', 'Computer Vision', 'LLM Voice Pipeline', 'Real-Time Gesture Tracking'],
-    shortDesc: 'A voice-driven AI assistant that sees, listens, and acts — with real hand-gesture control.',
-    fullDesc:
-      'Our in-house flagship build: an assistant that talks and responds in real time, then goes further — using computer-vision hand tracking to control and manipulate on-screen elements with gestures. Demoed live by virtually dismantling and reassembling a car engine, part by part, using nothing but hand signs. Built end-to-end by our own team as proof of what we bring to client work.',
-    flagship: true,
+    type: 'AI & automation',
+    category: 'Voice & gesture assistant',
+    tech: ['Python', 'Computer vision', 'Voice AI'],
+    description:
+      'Our in-house assistant responds to speech and tracks hand movements in real time. In a live demo, we took apart a virtual car engine and put it back together using hand gestures alone.',
   },
   {
-    id: 'nexus-solar',
+    id: 'nexus',
     title: 'Nexus Solar Energy',
-    category: 'Lead Gen Platform',
+    type: 'Web',
+    category: 'Solar enquiry platform',
     tech: ['Next.js', 'Vercel', 'SEO'],
-    shortDesc: 'A high-conversion portal for a solar energy provider.',
-    fullDesc:
-      'Architected a fast, education-first lead-generation portal for a solar company — full stack, from domain to deployment.',
+    description:
+      'We built a website that explains solar energy options and helps visitors request a quote. The project covered the domain, frontend, search optimisation and deployment.',
   },
   {
-    id: 'aura-hospitality',
+    id: 'aura',
     title: 'Aura Hospitality',
-    category: 'Web & Mobile App',
-    tech: ['React Native', 'iOS / Android', 'Stripe'],
-    shortDesc: 'Luxury dining reservations and hotel booking app.',
-    fullDesc:
-      'A cross-platform app letting guests book rooms, reserve tables, and order room service — with real-time inventory and secure payments.',
+    type: 'Mobile',
+    category: 'Hotel & dining app',
+    tech: ['React Native', 'iOS & Android', 'Stripe'],
+    description:
+      'Guests can reserve rooms, book tables and order room service from the same app. Live availability and in-app payments connect the booking process from search to confirmation.',
   },
   {
     id: 'medsync',
     title: 'MedSync Health',
-    category: 'Secure Portal',
+    type: 'Web',
+    category: 'Patient & doctor portal',
     tech: ['React', 'Node.js', 'Encryption'],
-    shortDesc: 'A secure patient and doctor data portal for regional hospitals.',
-    fullDesc:
-      'End-to-end encrypted patient portal built for reliability under real hospital workloads, with an interface simple enough for elderly patients.',
+    description:
+      'We designed a shared portal for doctors and patients at regional hospitals. Clear navigation and readable patient records help older users find information while encryption protects their data.',
   },
-];
-
+]
+export const founders = [
+  { name: 'Sudhanshu Agrawal', role: 'Co-founder & Lead Engineer' },
+  { name: 'Veer Singh Pujari', role: 'Co-founder & Product Lead' },
+]
 export const REVIEWS_DATA = [
   {
     text: 'They engineered a revenue engine, not just a website. Our lead conversions went up sharply in the first month.',
@@ -114,4 +91,4 @@ export const REVIEWS_DATA = [
     author: 'Dr. Aris T.',
     role: 'Chief of Operations, MedSync',
   },
-];
+]

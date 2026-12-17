@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/(work|services|studio|contact)/?", "destination": "/index.html" }]
+}

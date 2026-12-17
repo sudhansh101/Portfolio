@@ -15,8 +15,8 @@
  *  5. Click Deploy > New deployment > select type "Web app".
  *       - Execute as: Me
  *       - Who has access: Anyone
- *  6. Copy the deployment URL — that's your VITE_GOOGLE_SCRIPT_URL.
- *  7. Paste it into your .env file on the website project.
+ *  6. Copy the deployment URL — that's your GOOGLE_SCRIPT_URL.
+ *  7. Set it on the Vercel project and redeploy.
  *
  * NOTE: every time you edit this script, you must create a NEW deployment
  * (or "Manage deployments" > edit > New version) for changes to go live.
@@ -29,13 +29,14 @@ function doPost(e) {
     const data = JSON.parse(e.postData.contents);
     const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
 
+    const cell = value => (/[=+@-]/.test(String(value || '').trim().charAt(0)) ? "'" : '') + String(value || '');
     sheet.appendRow([
       new Date(),
-      data.name || '',
-      data.email || '',
-      data.phone || '',
-      data.budget || '',
-      data.message || '',
+      cell(data.name),
+      cell(data.email),
+      cell(data.phone),
+      cell(data.budget),
+      cell(data.message),
     ]);
 
     MailApp.sendEmail({

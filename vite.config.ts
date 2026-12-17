@@ -1,64 +1,15 @@
-import tailwindcss from '@tailwindcss/vite';
-import react from '@vitejs/plugin-react';
-import path from 'path';
-import { defineConfig, loadEnv } from 'vite';
-import sitemap from 'vite-plugin-sitemap';
+import react from '@vitejs/plugin-react'
+import { defineConfig, loadEnv } from 'vite'
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, '.', '');
+  const env = loadEnv(mode, '.', '')
+  const hosted = env.VERCEL === '1'
   return {
-    plugins: [
-      react(), 
-      tailwindcss(),
-      sitemap({
-        hostname: 'https://mavandco.vercel.app',
-       dynamicRoutes: [
-  '/services',
-  '/work',
-  '/contact',
-],
-        exclude: [
-          '/googlebe533950b56dd6b2', // ✅ Exclude google verification file
-        ],
-        changefreq: 'weekly',
-        priority: 1.0,
-        lastmod: new Date(),
-      })
-    ],
-
+    plugins: [react()],
     define: {
-      'process.env.GROQ_API_KEY': JSON.stringify(env.GROQ_API_KEY),
+      __CHAT__: Boolean(hosted && env.GROQ_API_KEY),
+      __FORM__: Boolean(hosted && env.GOOGLE_SCRIPT_URL),
+      __ANALYTICS__: Boolean(hosted && env.VERCEL_ENV === 'production'),
     },
-
-    resolve: {
-      alias: {
-        '@': path.resolve(__dirname, '.'),
-      },
-    },
-
-    server: {
-      hmr: process.env.DISABLE_HMR !== 'true',
-    },
-
-    build: {
-      rollupOptions: {
-        output: {
-          manualChunks: {
-            vendor: ['react', 'react-dom'],
-            motion: ['motion/react'],
-            icons: ['lucide-react'],
-          },
-        },
-      },
-      minify: 'terser',
-      terserOptions: {
-        compress: {
-          drop_console: true,
-          drop_debugger: true,
-        },
-      },
-      chunkSizeWarningLimit: 1000,
-      sourcemap: false,
-    },
-  };
-});
+  }
+})
